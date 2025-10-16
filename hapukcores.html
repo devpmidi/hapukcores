@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro de Roupa Moderno</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+    body {
+        margin: 0;
+        font-family: 'Montserrat', sans-serif;
+        background: #fff5e6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        max-width: 600px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .header {
+        background: #ffb84d;
+        color: #fff;
+        padding: 40px;
+        text-align: center;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-size: 2.2em;
+    }
+
+    .header p {
+        margin-top: 10px;
+        font-weight: 400;
+    }
+
+    .content {
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    input, select {
+        padding: 15px;
+        font-size: 1em;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button {
+        padding: 15px;
+        font-size: 1.1em;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        background: #ff9933;
+        color: #fff;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background: #ff8000;
+    }
+
+    .result {
+        margin-top: 15px;
+        background: #fff3e6;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .copy-btn {
+        background: #ffb84d;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.9em;
+        color: #fff;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .copy-btn:hover {
+        background: #ff9933;
+    }
+
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Cadastro de Roupa</h1>
+        <p>Digite o código da roupa e escolha a cor</p>
+    </div>
+    <div class="content">
+        <input type="text" id="codigoRoupa" placeholder="Código da roupa">
+        <select id="corRoupa">
+            <option value="">Escolha a cor</option>
+        </select>
+        <button onclick="gerarCodigo()">Gerar Código Final</button>
+        <div class="result" id="resultado" style="display:none;">
+            <span id="codigoFinal"></span>
+            <button class="copy-btn" onclick="copiarCodigo()">Copiar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cores
+    const cores = {
+        "010": "bege",
+        "015": "preto",
+        "026": "verde",
+        "027": "azul",
+        "131": "jeans claro",
+        "323": "jeans escuro",
+        "117": "coral",
+        "237": "cáqui",
+        "033": "laranja",
+        "020": "amarelo",
+        "189": "off",
+        "309": "cinza",
+        "035": "rosa",
+        "143": "linho",
+        "187": "azul marinho",
+        "007": "marrom claro",
+        "110": "telha",
+        "017": "branco",
+        "040": "pink",
+        "031": "azul céu",
+        "001": "uva",
+        "1007": "cru",
+        "018": "mostarda",
+        "202": "rosê",
+        "025": "vermelho",
+        "291": "marrom",
+        "BEGE CLARO": "bege claro"
+    };
+
+    const select = document.getElementById("corRoupa");
+    for (const key in cores) {
+        const option = document.createElement("option");
+        option.value = key;
+        option.text = `${key} - ${cores[key]}`;
+        select.appendChild(option);
+    }
+
+    function gerarCodigo() {
+        const codigoRoupa = document.getElementById("codigoRoupa").value.trim();
+        const corSelecionada = document.getElementById("corRoupa").value;
+        if (!codigoRoupa || !corSelecionada) {
+            alert("Preencha o código da roupa e escolha a cor!");
+            return;
+        }
+        const resultado = `${codigoRoupa}-${corSelecionada}`;
+        document.getElementById("codigoFinal").textContent = resultado;
+        document.getElementById("resultado").style.display = "flex";
+    }
+
+    function copiarCodigo() {
+        const codigo = document.getElementById("codigoFinal").textContent;
+        navigator.clipboard.writeText(codigo).then(() => {
+            alert("Código copiado!");
+        });
+    }
+</script>
+</body>
+</html>
