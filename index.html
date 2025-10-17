@@ -172,7 +172,7 @@
             alert("Preencha o código da roupa e escolha a cor!");
             return;
         }
-        const resultado = `${codigoRoupa}-${corSelecionada}`;
+        const resultado = `${codigoRoupa}${corSelecionada}`;
         document.getElementById("codigoFinal").textContent = resultado;
         document.getElementById("resultado").style.display = "flex";
     }
